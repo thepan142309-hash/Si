@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,181 +11,297 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#f4f7f8;font-family:system-ui,sans-serif;touch-action:none}
 #gameWrap{position:relative;width:100%;height:100%;overflow:hidden;background:#101b22}
 canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;top:max(12px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;gap:6px;padding:0 10px;pointer-events:none;flex-wrap:wrap;font-weight:800}
-.stat{background:#071016cc;border:1px solid #ffffff25;border-radius:11px;padding:7px 10px;font-size:12px}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:15px;background:#071016bd;overflow:auto;z-index:5}
-.panel{width:min(100%,440px);max-height:92%;overflow:auto;text-align:center;background:linear-gradient(160deg,#243640,#142129);border:1px solid #ffffff24;border-radius:20px;padding:20px 16px;box-shadow:0 18px 60px #0008}
-h1{margin:0 0 7px;font-size:clamp(27px,7vw,39px);letter-spacing:-1px}
-h2{margin:0 0 12px;font-size:22px}
-.subtitle{color:#b7c6cc;margin:0 0 14px;line-height:1.4;font-size:13px}
-button{border:0;border-radius:12px;padding:12px 14px;width:100%;background:#8ee35e;color:#102016;font-size:14px;font-weight:900;cursor:pointer;margin:4px 0}
+button{border:0;border-radius:12px;padding:12px;background:#8ee35e;color:#102016;font-size:14px;font-weight:900;cursor:pointer;margin:4px 0;width:100%}
+button:disabled{opacity:.4}
 button:active{transform:scale(.98)}
-.secondary{background:#ffffff16;color:#f4f7f8;border:1px solid #ffffff24}
-.small{font-size:11px;color:#9fb0b8;margin-top:10px}
-.row{display:flex;gap:7px}.row button{flex:1}
+.secondary{background:#ffffff16;color:white;border:1px solid #ffffff24}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#071016bd;overflow:auto;z-index:5}
+.panel{width:min(100%,460px);max-height:94%;overflow:auto;text-align:center;background:linear-gradient(160deg,#243640,#142129);border:1px solid #ffffff24;border-radius:20px;padding:20px 16px;box-shadow:0 18px 60px #0008}
+h1{font-size:clamp(27px,7vw,39px);margin:0 0 8px}
+h2{margin:0 0 12px}
+h3{margin:12px 0 5px}
+.subtitle{color:#b7c6cc;font-size:13px;line-height:1.4}
+.small{font-size:11px;color:#9fb0b8}
+.row{display:flex;gap:7px}
+.row button{flex:1}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
 .item{background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;padding:10px;font-size:12px;min-width:0}
-.item strong{display:block;font-size:14px;margin-bottom:3px}
-.item button{font-size:11px;padding:9px;margin:7px 0 0}
-.item button:disabled{opacity:.45}
-#joystick{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:132px;height:132px;border-radius:50%;background:#d9f4ff18;border:2px solid #d9f4ff55;display:none;touch-action:none;z-index:2}
-#stick{position:absolute;width:54px;height:54px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#b5ff88,#65c94d);border:2px solid #efffe6;pointer-events:none}
-#pause{position:absolute;top:max(58px,calc(env(safe-area-inset-top) + 50px));right:12px;width:42px;height:42px;padding:0;display:none;background:#071016cc;color:white;border:1px solid #ffffff30;z-index:3}
-#shoot{position:absolute;right:22px;bottom:max(38px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;display:none;background:#ed6868;color:#fff;border:3px solid #ffdada;font-size:12px;z-index:3}
-#ammoHud{position:absolute;right:12px;top:110px;display:none;background:#071016cc;border:1px solid #ffffff25;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;z-index:2}
-#reloadHud{position:absolute;right:12px;top:145px;display:none;color:#ffe27a;font-size:12px;font-weight:900;text-shadow:0 2px 5px #000;z-index:2}
-#menuButtons{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-#menuButtons button{font-size:12px}
-#profileTop{display:flex;align-items:center;gap:9px;text-align:left;margin-bottom:12px;background:#ffffff0d;border:1px solid #ffffff20;border-radius:13px;padding:9px}
+.item strong{display:block;font-size:14px;margin-bottom:4px}
+.item button{font-size:11px;padding:9px}
+.hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;gap:5px;padding:0 8px;flex-wrap:wrap;pointer-events:none;z-index:2}
+.stat{background:#071016dc;border:1px solid #ffffff25;border-radius:10px;padding:7px;font-size:12px;font-weight:900}
+#joystick{position:absolute;left:calc(50% - 100px);bottom:22px;width:132px;height:132px;border-radius:50%;background:#d9f4ff18;border:2px solid #d9f4ff55;display:none;touch-action:none;z-index:3}
+#stick{position:absolute;width:54px;height:54px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#b5ff88,#65c94d);border:2px solid white;pointer-events:none}
+#shoot{position:absolute;right:22px;bottom:40px;width:76px;height:76px;border-radius:50%;display:none;background:#ed6868;color:white;border:3px solid #ffdada;z-index:3}
+#reloadBtn{position:absolute;right:27px;bottom:130px;width:66px;display:none;background:#e5c35e;z-index:3}
+#pause{position:absolute;right:12px;top:65px;width:42px;height:42px;padding:0;display:none;background:#071016;color:white;z-index:3}
+#ammoHud{position:absolute;right:12px;top:115px;background:#071016dd;padding:8px;border-radius:10px;display:none;z-index:2}
+#toast{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);background:#071016ed;padding:12px 16px;border-radius:12px;display:none;z-index:20;text-align:center}
+#profileTop{display:flex;align-items:center;gap:10px;text-align:left;background:#ffffff0d;padding:10px;border-radius:12px}
 #profileAvatar{font-size:30px}
-#profileName{font-weight:900;font-size:14px}
-#profileId{font-size:9px;color:#9fb0b8;overflow-wrap:anywhere}
+#profileName{font-weight:900}
+#profileId{font-size:9px;color:#9fb0b8}
 #ownerTag{font-weight:1000;background:linear-gradient(90deg,red,orange,yellow,lime,cyan,#58f,magenta);background-size:300% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:rainbow 3s linear infinite}
 @keyframes rainbow{to{background-position:300% 0}}
-.colorGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.colorPick{height:34px;border-radius:9px;border:2px solid #ffffff55;cursor:pointer}
-.avatarGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}
-.avatarPick{font-size:25px;padding:8px;background:#ffffff10;border:1px solid #ffffff20;border-radius:10px}
-.avatarPick.selected,.colorPick.selected{outline:3px solid white}
-.rarity-común{color:#c4c4c4}.rarity-poco-común{color:#65e58b}.rarity-raro{color:#63aaff}
-.rarity-épico{color:#bd83ff}.rarity-legendario{color:#ffd45b}.rarity-mítico{color:#ff6565}
-.rarity-exótico{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,#58f,magenta);background-clip:text;-webkit-background-clip:text;color:transparent;font-weight:1000}
-#toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#071016ed;border:1px solid #ffffff35;border-radius:13px;padding:12px 16px;z-index:20;display:none;text-align:center;font-size:13px;font-weight:800;max-width:85%}
-#backShop{margin-top:10px}
-@media(min-width:700px){#joystick{left:calc(50% - 105px)}#shoot{right:calc(50% - 245px)}}
+.avatarGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.colorGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.colorPick{height:35px;border:2px solid white}
+.avatarPick{font-size:23px;background:#ffffff12;color:white}
+.selected{outline:3px solid white}
+.rarity-común{color:#c4c4c4}
+.rarity-poco-común{color:#65e58b}
+.rarity-raro{color:#63aaff}
+.rarity-épico{color:#bd83ff}
+.rarity-legendario{color:#ffd45b}
+.rarity-mítico{color:#ff6565}
+.rarity-exótico{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,#58f,magenta);background-clip:text;-webkit-background-clip:text;color:transparent}
+input{width:100%;padding:12px;border-radius:10px;background:#071016;color:white;border:1px solid #ffffff35}
+@media(min-width:700px){
+#joystick{left:calc(50% - 230px)}
+#shoot{right:calc(50% - 245px)}
+#reloadBtn{right:calc(50% - 245px)}
+}
 </style>
 </head>
 <body>
 <div id="gameWrap">
 <canvas id="game"></canvas>
+
 <div class="hud" id="hud" style="display:none">
  <div class="stat">Puntos: <span id="score">0</span></div>
  <div class="stat">Récord: <span id="best">0</span></div>
  <div class="stat">🪙 <span id="coinsHud">0</span></div>
- <div class="stat" id="killsHud" style="display:none">Eliminados: <span id="kills">0</span></div>
+ <div class="stat" id="killsHud">Eliminados: <span id="kills">0</span></div>
 </div>
+
 <div id="ammoHud">Munición: <span id="ammo">0</span></div>
-<div id="reloadHud"></div>
 <button id="pause">Ⅱ</button>
 <div id="joystick"><div id="stick"></div></div>
 <button id="shoot">DISPARAR</button>
+<button id="reloadBtn">RECARGAR</button>
 <div id="toast"></div>
+
+<!-- MENÚ PRINCIPAL -->
 <div class="overlay" id="menu">
- <div class="panel">
-  <div id="profileTop">
-   <div id="profileAvatar">🙂</div>
-   <div style="flex:1">
-    <div id="profileName">Jugador</div>
-    <div id="profileId"></div>
-   </div>
-   <button id="profileBtn" style="width:auto">PERFIL</button>
+<div class="panel">
+ <div id="profileTop">
+  <div id="profileAvatar">🙂</div>
+  <div style="flex:1">
+   <div id="profileName">Jugador</div>
+   <div id="profileId"></div>
   </div>
-  <h1>ÚLTIMO EN PIE</h1>
-  <p class="subtitle">Elige cómo quieres jugar.</p>
-  <button id="survivalMode">SUPERVIVENCIA</button>
-  <button id="armedMode" class="secondary">MODO ARMADO</button>
-  <div id="menuButtons">
-   <button id="cosmeticsBtn" class="secondary">COSMÉTICOS</button>
-   <button id="weaponsBtn" class="secondary">ARSENAL</button>
-   <button id="boardBtn" class="secondary">🏆 MARCADOR</button>
-   <button id="encyclopediaBtn" class="secondary">📖 ENCICLOPEDIA</button>
-  </div>
-  <p class="small">Monedas: 🪙 <span id="coinsMenu">0</span></p>
+  <button id="profileBtn" style="width:auto">PERFIL</button>
  </div>
+ <h1>ÚLTIMO EN PIE</h1>
+ <p class="subtitle">Sobrevive. Mejora. Conviértete en el último en pie.</p>
+ <button id="survivalMode">SUPERVIVENCIA</button>
+ <button id="armedMode" class="secondary">MODO ARMADO</button>
+ <div class="grid" id="menuButtons">
+  <button id="cosmeticsBtn" class="secondary">COSMÉTICOS</button>
+  <button id="weaponsBtn" class="secondary">ARSENAL</button>
+  <button id="chestBtn" class="secondary">COFRES</button>
+  <button id="mapsBtn" class="secondary">MAPAS</button>
+  <button id="boardBtn" class="secondary">🏆 SCOREBOARD</button>
+  <button id="encyclopediaBtn" class="secondary">📖 ENCICLOPEDIA</button>
+ </div>
+ <p class="small">Monedas: 🪙 <span id="coinsMenu">0</span></p>
 </div>
+</div>
+
+<!-- PERFIL -->
 <div class="overlay" id="profilePanel" style="display:none">
- <div class="panel">
-  <h2>PERFIL</h2>
-  <p class="subtitle">Tu identidad se guarda en este dispositivo.</p>
-  <input id="nickname" maxlength="20" placeholder="Tu apodo (máx. 20)" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff35;background:#071016;color:white">
-  <p class="small">ID: <span id="myId"></span></p>
-  <button id="copyId" class="secondary">COPIAR ID</button>
-  <h3>Avatar</h3>
-  <div class="avatarGrid" id="avatarGrid"></div>
-  <h3>Color</h3>
-  <div class="colorGrid" id="colorGrid"></div>
-  <button id="saveProfile">GUARDAR PERFIL</button>
-  <button class="secondary" id="profileBack">VOLVER</button>
- </div>
+<div class="panel">
+ <h2>PERFIL</h2>
+ <input id="nickname" maxlength="20" placeholder="Nombre de usuario">
+ <p class="small">ID: <span id="myId"></span></p>
+ <button id="copyId" class="secondary">COPIAR ID</button>
+ <h3>Avatar</h3>
+ <div id="avatarGrid" class="avatarGrid"></div>
+ <h3>Color del nombre</h3>
+ <div id="colorGrid" class="colorGrid"></div>
+ <button id="saveProfile">GUARDAR CAMBIOS</button>
+ <button id="profileBack" class="secondary">VOLVER</button>
 </div>
+</div>
+
+<!-- TIENDA COSMÉTICOS -->
 <div class="overlay" id="cosmeticsShop" style="display:none">
- <div class="panel">
-  <h2>TIENDA DE COSMÉTICOS</h2>
-  <p class="subtitle">Personaliza tu personaje.<br>Monedas: 🪙 <span class="coinCount">0</span></p>
-  <div class="grid" id="cosmeticList"></div>
-  <button class="secondary" id="cosmeticBack">VOLVER AL MENÚ</button>
- </div>
+<div class="panel">
+ <h2>TIENDA DE COSMÉTICOS</h2>
+ <p class="subtitle">Monedas: 🪙 <span class="coinCount">0</span></p>
+ <div id="cosmeticList" class="grid"></div>
+ <button id="cosmeticBack" class="secondary">VOLVER</button>
 </div>
+</div>
+
+<!-- ARSENAL -->
 <div class="overlay" id="weaponsShop" style="display:none">
- <div class="panel">
-  <h2>ARSENAL</h2>
-  <p class="subtitle">Armas arcade con estadísticas propias del juego.<br>Monedas: 🪙 <span class="coinCount">0</span></p>
-  <div class="grid" id="weaponList"></div>
-  <button class="secondary" id="weaponBack">VOLVER AL MENÚ</button>
- </div>
+<div class="panel">
+ <h2>ARSENAL</h2>
+ <p class="subtitle">Monedas: 🪙 <span class="coinCount">0</span></p>
+ <div id="weaponList" class="grid"></div>
+ <button id="weaponBack" class="secondary">VOLVER</button>
 </div>
+</div>
+
+<!-- COFRES -->
+<div class="overlay" id="chestPanel" style="display:none">
+<div class="panel">
+ <h2>COFRES Y RECOMPENSAS</h2>
+ <p class="subtitle">Cada cofre puede contener un objeto de cualquier rareza.</p>
+ <p>Monedas: 🪙 <span class="coinCount">0</span></p>
+ <div id="chestResult" class="item">Abre un cofre para descubrir tu recompensa.</div>
+ <button id="openChest">ABRIR COFRE · 50 🪙</button>
+ <button id="chestBack" class="secondary">VOLVER</button>
+</div>
+</div>
+
+<!-- MAPAS -->
+<div class="overlay" id="mapsPanel" style="display:none">
+<div class="panel">
+ <h2>MAPAS</h2>
+ <div id="mapList" class="grid"></div>
+ <button id="mapsBack" class="secondary">VOLVER</button>
+</div>
+</div>
+
+<!-- SCOREBOARD -->
 <div class="overlay" id="boardPanel" style="display:none">
- <div class="panel">
-  <h2>🏆 MARCADOR ONLINE</h2>
-  <div class="row">
-   <button id="boardSurvival">SUPERVIVENCIA</button>
-   <button id="boardArmed" class="secondary">ARMADO</button>
-  </div>
-  <p class="subtitle" id="boardStatus">Cargando puntuaciones...</p>
-  <div id="boardList"></div>
-  <button class="secondary" id="boardBack">VOLVER</button>
+<div class="panel">
+ <h2>🏆 SCOREBOARD</h2>
+ <div class="row">
+  <button id="boardSurvival">SUPERVIVENCIA</button>
+  <button id="boardArmed" class="secondary">ARMADO</button>
  </div>
+ <p id="boardStatus" class="subtitle">Cargando...</p>
+ <div id="boardList"></div>
+ <button id="boardBack" class="secondary">VOLVER</button>
 </div>
+</div>
+
+<!-- ENCICLOPEDIA -->
 <div class="overlay" id="encyclopedia" style="display:none">
- <div class="panel">
-  <h2>📖 ENCICLOPEDIA</h2>
-  <p class="subtitle">500 habilidades: 50 habilidades con 10 niveles cada una.</p>
-  <input id="encySearch" placeholder="Buscar habilidad..." style="width:100%;padding:11px;border-radius:10px;background:#071016;color:white;border:1px solid #ffffff35">
-  <div class="row">
-   <button id="encyPrev" class="secondary">ANTERIOR</button>
-   <button id="encyNext" class="secondary">SIGUIENTE</button>
-  </div>
-  <p id="encyPage" class="small"></p>
-  <div id="encyList" class="grid"></div>
-  <button class="secondary" id="encyBack">VOLVER</button>
+<div class="panel">
+ <h2>📖 ENCICLOPEDIA</h2>
+ <p class="subtitle">500 habilidades y mejoras.</p>
+ <input id="encySearch" placeholder="Buscar habilidad...">
+ <div class="row">
+  <button id="encyPrev" class="secondary">ANTERIOR</button>
+  <button id="encyNext" class="secondary">SIGUIENTE</button>
  </div>
+ <p id="encyPage" class="small"></p>
+ <div id="encyList" class="grid"></div>
+ <button id="encyBack" class="secondary">VOLVER</button>
 </div>
+</div>
+
+<!-- SELECCIÓN DE MEJORAS -->
 <div class="overlay" id="upgradePanel" style="display:none">
- <div class="panel">
-  <h2>¡MEJORA DISPONIBLE!</h2>
-  <p class="subtitle">Elige una de estas tres mejoras.</p>
-  <div class="grid" id="upgradeChoices"></div>
- </div>
+<div class="panel">
+ <h2>¡MEJORA DISPONIBLE!</h2>
+ <p class="subtitle">Escoge una de las tres mejoras.</p>
+ <div id="upgradeChoices" class="grid"></div>
 </div>
-<div class="overlay" id="gameOver" style="display:none">
- <div class="panel">
-  <h1>¡FIN DEL JUEGO!</h1>
-  <p class="subtitle" id="resultText"></p>
-  <button id="retry">VOLVER A JUGAR</button>
-  <button class="secondary" id="home">MENÚ PRINCIPAL</button>
- </div>
 </div>
+
+<!-- PAUSA -->
 <div class="overlay" id="pauseMenu" style="display:none">
- <div class="panel">
-  <h1>PAUSA</h1>
-  <button id="resume">CONTINUAR</button>
-  <button class="secondary" id="quit">MENÚ PRINCIPAL</button>
- </div>
+<div class="panel">
+ <h1>PAUSA</h1>
+ <button id="resume">CONTINUAR</button>
+ <button id="quit" class="secondary">MENÚ PRINCIPAL</button>
 </div>
 </div>
+
+<!-- FIN -->
+<div class="overlay" id="gameOver" style="display:none">
+<div class="panel">
+ <h1>¡FIN DEL JUEGO!</h1>
+ <p id="resultText" class="subtitle"></p>
+ <button id="retry">VOLVER A JUGAR</button>
+ <button id="home" class="secondary">MENÚ PRINCIPAL</button>
+</div>
+</div>
+</div>
+
 <script>
 (()=>{
+'use strict';
+
 const $=id=>document.getElementById(id);
 const canvas=$('game'),ctx=canvas.getContext('2d'),wrap=$('gameWrap');
 const joystick=$('joystick'),stick=$('stick');
+
+const OWNER_PLAYER_ID='93d1289b-2aab-48d3-a0ae-1ff102fc04a8';
+
 const SUPABASE_URL='https://ehxwxeqryayymxletgon.supabase.co';
 const SUPABASE_KEY='sb_publishable_QwI7stTAM2o_wZZvwSDWMA_AOzEfibQ';
-const OWNER_PLAYER_ID='93d1289b-2aab-48d3-a0ae-1ff102fc04a8';let playerId=localStorage.getItem('upPlayerId');
-if(!playerId){
- playerId=(crypto.randomUUID?crypto.randomUUID():'player-'+Math.random().toString(36).slice(2)+Date.now());
- localStorage.setItem('upPlayerId',playerId);
+
+const STORAGE='upV3_';
+
+function get(key,fallback){
+ try{
+  const value=localStorage.getItem(STORAGE+key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(e){return fallback}
 }
-const avatars=['🙂','😎','🤖','👾','👻','🐸','🐼','🐵','🦊','🐺','🐱','🐯','🦁','🐻','🐨','🐧','🐙','🦄','🧌','🧟','🥷','🤠','👽','🎃','🐲','🦖','🐳','🐝','🧙','☃️'];
+
+function put(key,value){
+ try{localStorage.setItem(STORAGE+key,JSON.stringify(value))}
+ catch(e){console.warn('No se pudo guardar:',e)}
+}
+
+function uid(){
+ return crypto.randomUUID?crypto.randomUUID():
+ 'player-'+Math.random().toString(36).slice(2)+Date.now();
+}
+
+let playerId=get('id',localStorage.getItem('upPlayerId')||uid());
+put('id',playerId);
+localStorage.setItem('upPlayerId',playerId);
+
+let nickname=get('nickname','Jugador');
+let avatarId=get('avatar',0);
+let playerColor=get('color','#8ee35e');
+let coins=get('coins',0);
+
+let ownedCosmetics=get('cosmetics',[]);
+let equipped=get('equipped','');
+
+let ownedWeapons=get('weapons',['pistol']);
+let selectedWeapon=get('selectedWeapon','pistol');
+
+let ownedMaps=get('maps',['default']);
+let selectedMap=get('selectedMap','default');
+
+let openedItems=get('items',[]);
+
+let bestSurvival=get('bestSurvival',0);
+let bestArmed=get('bestArmed',0);
+
+let W=0,H=0,dpr=1;
+let state='menu',mode='survival';
+let last=0,elapsed=0,spawnTimer=0;
+let score=0,kills=0;
+let enemies=[],bullets=[],particles=[];
+let ammo=0,reloading=false,reloadEnd=0,lastShot=0;
+let shootHeld=false;
+let survivalCoinsPaid=0,armedCoinsPaid=0;
+let boardMode='survival',encyPage=0;
+let upgrades=[],nextUpgradeAt=5;
+let currentMap='default';
+
+let player={x:0,y:0,r:17,speed:235,angle:0};
+
+const input={x:0,y:0,active:false,pointer:null};
+const keys=new Set();
+
+const avatars=[
+'🙂','😎','🤖','👾','👻','🐸','🐼','🐵','🦊','🐺',
+'🐱','🐯','🦁','🐻','🐨','🐧','🐙','🦄','🧌','🧟',
+'🥷','🤠','👽','🎃','🐲','🦖','🐳','🐝','🧙','☃️'
+];
+
 const colors=[
 '#8ee35e','#ff5c5c','#4da6ff','#bd83ff','#ffd45b',
 '#ff8b42','#39d9c2','#ff69b4','#e9e9e9','#9b6b43',
@@ -192,32 +309,20 @@ const colors=[
 '#f4f4f4','#00c2ff','#ffadad','#caffbf','#fdffb6',
 '#a0c4ff','#ffc6ff','#bdb2ff','#9bf6ff','#ffffff'
 ];
-let nickname=localStorage.getItem('upNickname')||'Jugador';
-let avatarId=Number(localStorage.getItem('upAvatar')||0);
-let playerColor=localStorage.getItem('upPlayerColor')||'#8ee35e';
-let W=0,H=0,dpr=1,state='menu',mode='survival',last=0,elapsed=0,spawnTimer=0,score=0,kills=0;
-let enemies=[],bullets=[],particles=[],coins=Number(localStorage.getItem('upCoins')||0);
-let bestSurvival=Number(localStorage.getItem('upBestSurvival')||0);
-let bestArmed=Number(localStorage.getItem('upBestArmed')||0);
-let survivalCoinsPaid=0,armedCoinsPaid=0,shootHeld=false,lastShot=0;
-let ammo=0,reloading=false,reloadEnd=0;
-let boardMode='survival',boardPage=0,encyPage=0;
-let upgrades=[],nextUpgradeAt=5;
-let stats={damage:1,rate:1,speed:1,move:1,multishot:1,pierce:0,burn:0,laser:false};
-let player={x:0,y:0,r:17,speed:235,angle:0};
-const input={x:0,y:0,active:false,pointer:null};
+
 const cosmetics=[
-{id:'face_smile',name:'Carita feliz',type:'face',cost:30,desc:'Sonrisa clásica'},
-{id:'face_cool',name:'Carita genial',type:'face',cost:70,desc:'Expresión confiada'},
-{id:'face_robot',name:'Carita robot',type:'face',cost:110,desc:'Ojos digitales'},
-{id:'hat_cap',name:'Gorra',type:'hat',cost:55,desc:'Gorra deportiva'},
-{id:'hat_crown',name:'Corona',type:'hat',cost:180,desc:'Corona brillante'},
-{id:'hat_wizard',name:'Sombrero mágico',type:'hat',cost:230,desc:'Sombrero de mago'},
-{id:'glasses',name:'Gafas',type:'glasses',cost:85,desc:'Lentes oscuros'},
-{id:'glasses_star',name:'Gafas estrella',type:'glasses',cost:145,desc:'Lentes llamativos'},
-{id:'wings',name:'Alas',type:'wings',cost:260,desc:'Alas decorativas'},
-{id:'wings_neon',name:'Alas neón',type:'wings',cost:390,desc:'Alas luminosas'}
+{id:'face_smile',name:'Carita feliz',cost:30,desc:'Sonrisa clásica'},
+{id:'face_cool',name:'Carita genial',cost:70,desc:'Expresión confiada'},
+{id:'face_robot',name:'Carita robot',cost:110,desc:'Ojos digitales'},
+{id:'hat_cap',name:'Gorra',cost:55,desc:'Gorra deportiva'},
+{id:'hat_crown',name:'Corona',cost:180,desc:'Corona brillante'},
+{id:'hat_wizard',name:'Sombrero mágico',cost:230,desc:'Sombrero de mago'},
+{id:'glasses',name:'Gafas',cost:85,desc:'Lentes oscuros'},
+{id:'glasses_star',name:'Gafas estrella',cost:145,desc:'Lentes llamativos'},
+{id:'wings',name:'Alas',cost:260,desc:'Alas decorativas'},
+{id:'wings_neon',name:'Alas neón',cost:390,desc:'Alas luminosas'}
 ];
+
 const weapons=[
 {id:'pistol',name:'Pistola',cost:0,rate:350,damage:2,speed:600,spread:0,mag:5,reload:2000,desc:'Equilibrada · inicial'},
 {id:'mp5',name:'MP5',cost:120,rate:125,damage:.65,speed:620,spread:.045,mag:25,reload:2500,desc:'Disparo rápido'},
@@ -225,226 +330,9 @@ const weapons=[
 {id:'rifle',name:'Rifle',cost:230,rate:390,damage:1.8,speed:760,spread:.018,mag:10,reload:3000,desc:'Más daño, ritmo medio'},
 {id:'sniper',name:'Francotirador',cost:390,rate:1050,damage:4.5,speed:1000,spread:0,mag:3,reload:3500,desc:'Potente y lento'}
 ];
-let ownedCosmetics=JSON.parse(localStorage.getItem('upCosmetics')||'[]');
-let equipped=localStorage.getItem('upEquipped')||'';
-let ownedWeapons=JSON.parse(localStorage.getItem('upWeapons')||'["pistol"]');
-let selectedWeapon=localStorage.getItem('upSelectedWeapon')||'pistol';
+
 let weapon=weapons.find(w=>w.id===selectedWeapon)||weapons[0];
-function save(){
- localStorage.setItem('upCoins',String(coins));
- localStorage.setItem('upCosmetics',JSON.stringify(ownedCosmetics));
- localStorage.setItem('upEquipped',equipped);
- localStorage.setItem('upWeapons',JSON.stringify(ownedWeapons));
- localStorage.setItem('upSelectedWeapon',selectedWeapon);
- localStorage.setItem('upNickname',nickname);
- localStorage.setItem('upAvatar',String(avatarId));
- localStorage.setItem('upPlayerColor',playerColor);
-}
-function toast(message){
- $('toast').textContent=message;$('toast').style.display='block';
- clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',1800);
-}
-function refreshCoins(){
- $('coinsMenu').textContent=coins;$('coinsHud').textContent=coins;
- document.querySelectorAll('.coinCount').forEach(e=>e.textContent=coins);
-}
-function refreshProfile(){
- $('profileAvatar').textContent=avatars[avatarId]||'🙂';
- $('profileName').innerHTML=escapeHTML(nickname)+(playerId===OWNER_PLAYER_ID?'<span id="ownerTag"> (Owner)</span>':'');
- $('profileId').textContent='ID: '+playerId.slice(0,13)+'…';
- $('myId').textContent=playerId;
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function resize(){
- dpr=Math.min(devicePixelRatio||1,2);W=wrap.clientWidth;H=wrap.clientHeight;
- canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
- canvas.style.width=W+'px';canvas.style.height=H+'px';
- ctx.setTransform(dpr,0,0,dpr,0,0);render();
-}
-addEventListener('resize',resize);
-function show(id){$(id).style.display='flex'}
-function hide(id){$(id).style.display='none'}
-function setMenu(){
- state='menu';$('hud').style.display='none';joystick.style.display='none';
- $('shoot').style.display='none';$('pause').style.display='none';
- $('ammoHud').style.display='none';$('reloadHud').style.display='none';
- ['cosmeticsShop','weaponsShop','gameOver','pauseMenu','profilePanel','boardPanel','encyclopedia','upgradePanel'].forEach(hide);
- show('menu');refreshCoins();refreshProfile();render();
-}
-function buildShops(){
- $('cosmeticList').innerHTML='';
- cosmetics.forEach(item=>{
-  const owned=ownedCosmetics.includes(item.id),active=equipped===item.id;
-  const card=document.createElement('div');card.className='item';
-  card.innerHTML=`<strong>${item.name}</strong>${item.desc}<br>🪙 ${item.cost}<button ${active?'disabled':''}>${active?'EQUIPADO':owned?'EQUIPAR':'COMPRAR'}</button>`;
-  card.querySelector('button').onclick=()=>{
-   if(!owned){if(coins<item.cost)return toast('No tienes suficientes monedas');coins-=item.cost;ownedCosmetics.push(item.id);}
-   equipped=item.id;save();buildShops();refreshCoins();render();
-  };
-  $('cosmeticList').appendChild(card);
- });
- $('weaponList').innerHTML='';
- weapons.forEach(item=>{
-  const owned=ownedWeapons.includes(item.id),active=selectedWeapon===item.id;
-  const card=document.createElement('div');card.className='item';
-  card.innerHTML=`<strong>${item.name}</strong>${item.desc}<br>🪙 ${item.cost}<button ${active?'disabled':''}>${active?'SELECCIONADA':owned?'EQUIPAR':'COMPRAR'}</button>`;
-  card.querySelector('button').onclick=()=>{
-   if(!owned){if(coins<item.cost)return toast('No tienes suficientes monedas');coins-=item.cost;ownedWeapons.push(item.id);}
-   selectedWeapon=item.id;weapon=item;save();buildShops();refreshCoins();
-  };
-  $('weaponList').appendChild(card);
- });
-}
-$('cosmeticsBtn').onclick=()=>{hide('menu');buildShops();refreshCoins();show('cosmeticsShop')};
-$('weaponsBtn').onclick=()=>{hide('menu');buildShops();refreshCoins();show('weaponsShop')};
-$('cosmeticBack').onclick=setMenu;$('weaponBack').onclick=setMenu;
-function buildProfile(){
- $('nickname').value=nickname;
- $('avatarGrid').innerHTML='';
- avatars.forEach((a,i)=>{
-  const b=document.createElement('button');b.className='avatarPick'+(i===avatarId?' selected':'');b.textContent=a;
-  b.onclick=()=>{avatarId=i;buildProfile()};
-  $('avatarGrid').appendChild(b);
- });
- $('colorGrid').innerHTML='';
- colors.forEach(c=>{
-  const b=document.createElement('button');b.className='colorPick'+(c===playerColor?' selected':'');
-  b.style.background=c;b.onclick=()=>{playerColor=c;buildProfile()};
-  $('colorGrid').appendChild(b);
- });
-}
-$('profileBtn').onclick=()=>{hide('menu');buildProfile();show('profilePanel')};
-$('profileBack').onclick=setMenu;
-$('copyId').onclick=()=>{navigator.clipboard?.writeText(playerId);toast('ID copiado')};
-$('saveProfile').onclick=()=>{
- const n=$('nickname').value.trim().slice(0,20);
- if(!n)return toast('Escribe un apodo');
- nickname=n;save();refreshProfile();toast('Perfil guardado');
-};
-$('survivalMode').onclick=()=>start('survival');
-$('armedMode').onclick=()=>start('armed');
-$('retry').onclick=()=>start(mode);
-$('home').onclick=setMenu;
-$('quit').onclick=setMenu;
-$('pause').onclick=()=>{
- if(state!=='playing')return;state='paused';joystick.style.display='none';$('shoot').style.display='none';show('pauseMenu');
-};
-$('resume').onclick=()=>{
- if(state!=='paused')return;state='playing';hide('pauseMenu');joystick.style.display='block';
- $('shoot').style.display=mode==='armed'?'block':'none';last=performance.now();requestAnimationFrame(loop);
-};
-function reset(){
- score=0;kills=0;elapsed=0;spawnTimer=0;enemies=[];bullets=[];particles=[];
- survivalCoinsPaid=0;armedCoinsPaid=0;player.x=W/2;player.y=H/2;
- ammo=weapon.mag;reloading=false;reloadEnd=0;lastShot=0;
- stats={damage:1,rate:1,speed:1,move:1,multishot:1,pierce:0,burn:0,laser:false};
- upgrades=[];nextUpgradeAt=5;
- $('score').textContent='0';$('kills').textContent='0';refreshCoins();updateAmmo();
-}
-function start(chosenMode){
- mode=chosenMode;weapon=weapons.find(w=>w.id===selectedWeapon)||weapons[0];
- reset();state='playing';hide('menu');hide('gameOver');hide('pauseMenu');
- $('hud').style.display='flex';$('killsHud').style.display=mode==='armed'?'block':'none';
- joystick.style.display='block';$('pause').style.display='block';
- $('shoot').style.display=mode==='armed'?'block':'none';
- $('ammoHud').style.display=mode==='armed'?'block':'none';
- $('reloadHud').style.display='none';
- $('best').textContent=mode==='survival'?bestSurvival:bestArmed;
- last=performance.now();requestAnimationFrame(loop);
-}
-function finish(){
- if(state!=='playing')return;
- state='over';joystick.style.display='none';$('shoot').style.display='none';$('pause').style.display='none';
- $('ammoHud').style.display='none';$('reloadHud').style.display='none';
- if(mode==='survival'){
-  if(score>bestSurvival){bestSurvival=Math.floor(score);localStorage.setItem('upBestSurvival',String(bestSurvival));}
- }else if(score>bestArmed){bestArmed=Math.floor(score);localStorage.setItem('upBestArmed',String(bestArmed));}
- $('best').textContent=mode==='survival'?bestSurvival:bestArmed;
- $('resultText').innerHTML=`Modo: ${mode==='survival'?'Supervivencia':'Armado'}<br>Puntos: <b>${Math.floor(score)}</b><br>Eliminados: <b>${kills}</b><br>Monedas: 🪙 <b>${coins}</b><br>Récord: <b>${Math.floor(mode==='survival'?bestSurvival:bestArmed)}</b>`;
- show('gameOver');sendScore();
-   }function setStick(x,y){
- const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
- let dx=x-cx,dy=y-cy,len=Math.hypot(dx,dy),max=42;
- if(len>max){dx=dx/len*max;dy=dy/len*max;}
- stick.style.left=`calc(50% + ${dx}px)`;stick.style.top=`calc(50% + ${dy}px)`;
- input.x=dx/max;input.y=dy/max;
-}
-function releaseStick(){
- input.active=false;input.pointer=null;input.x=0;input.y=0;
- stick.style.left='50%';stick.style.top='50%';
-}
-joystick.addEventListener('pointerdown',e=>{e.preventDefault();input.active=true;input.pointer=e.pointerId;joystick.setPointerCapture(e.pointerId);setStick(e.clientX,e.clientY)});
-joystick.addEventListener('pointermove',e=>{if(input.active&&e.pointerId===input.pointer){e.preventDefault();setStick(e.clientX,e.clientY)}});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>joystick.addEventListener(ev,releaseStick));
-$('shoot').addEventListener('pointerdown',e=>{e.preventDefault();shootHeld=true;fire()});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('shoot').addEventListener(ev,()=>shootHeld=false));
-function enemyHealthMultiplier(){
- if(kills<20)return 1;
- if(kills<60)return 1.25;
- if(kills<100)return 1.5;
- if(kills<140)return 2;
- if(kills<180)return 2.5;
- if(kills<220)return 3;
- return 3+Math.floor((kills-220)/40)*.5;
-}
-function spawnEnemy(){
- const side=Math.floor(Math.random()*4);let x,y;
- if(side===0){x=Math.random()*W;y=-25}else if(side===1){x=W+25;y=Math.random()*H}
- else if(side===2){x=Math.random()*W;y=H+25}else{x=-25;y=Math.random()*H}
- const hp=mode==='armed'?3*enemyHealthMultiplier():1;
- enemies.push({x,y,r:13+Math.random()*5,speed:mode==='survival'?70+Math.random()*25+Math.min(elapsed,100):75+Math.random()*20+Math.min(elapsed*.7,90),hp,maxHp:hp,burn:0,burnTimer:0});
-}
-function nearestEnemy(){
- let target=null,bestDist=Infinity;
- for(const e of enemies){const d=Math.hypot(e.x-player.x,e.y-player.y);if(d<bestDist){bestDist=d;target=e}}
- return target;
-}
-function updateAmmo(){
- $('ammo').textContent=ammo+'/'+weapon.mag;
- if(reloading){
-  const left=Math.max(0,reloadEnd-performance.now());
-  $('reloadHud').style.display='block';
-  $('reloadHud').textContent='RECARGANDO '+(left/1000).toFixed(1)+'s';
- }else $('reloadHud').style.display='none';
-}
-function reload(){
- if(reloading||ammo===weapon.mag)return;
- reloading=true;reloadEnd=performance.now()+weapon.reload;
- updateAmmo();
-}
-function fire(){
- if(state!=='playing'||mode!=='armed')return;
- if(reloading)return;
- if(ammo<=0){reload();return;}
- const now=performance.now();
- if(now-lastShot<weapon.rate/stats.rate)return;
- lastShot=now;ammo--;updateAmmo();
- let target=nearestEnemy();
- let angle=target?Math.atan2(target.y-player.y,target.x-player.x):player.angle;
- const count=Math.max(1,Math.min(5,stats.multishot));
- for(let i=0;i<count;i++){
-  const spread=(i-(count-1)/2)*.12+(Math.random()-.5)*weapon.spread;
-  const a=angle+spread;
-  bullets.push({x:player.x+Math.cos(a)*22,y:player.y+Math.sin(a)*22,vx:Math.cos(a)*weapon.speed*stats.speed,vy:Math.sin(a)*weapon.speed*stats.speed,life:1.5,damage:weapon.damage*stats.damage,pierce:stats.pierce,burn:stats.burn});
- }
- if(ammo===0)reload();
-}
-function awardCoins(){
- if(mode==='survival'){
-  const earned=Math.floor(score/20);
-  if(earned>survivalCoinsPaid){coins+=earned-survivalCoinsPaid;survivalCoinsPaid=earned;save();refreshCoins();}
- }else{
-  const earned=Math.floor(kills/5);
-  if(earned>armedCoinsPaid){coins+=earned-armedCoinsPaid;armedCoinsPaid=earned;save();refreshCoins();}
- }
-}
-const abilityNames=[
-'Fuerza','Impacto','Velocidad','Precisión','Cadencia','Perforación','Combustión','Rayo','Energía','Impulso',
-'Pulso','Sobrecarga','Furia','Concentración','Potencia','Aceleración','Eco','Chispa','Tormenta','Órbita',
-'Plasma','Resonancia','Núcleo','Vórtice','Destello','Cometa','Estallido','Magnetismo','Refuerzo','Armonía',
-'Catalizador','Motor','Flujo','Carga','Reflejo','Enfoque','Llama','Hielo','Nova','Singularidad',
-'Ráfaga','Tensión','Frecuencia','Reactor','Circuito','Prisma','Vector','Eclipse','Aurora','Caos'
-];
+
 const rarityData=[
 {name:'común',weight:50,mult:.08},
 {name:'poco común',weight:25,mult:.14},
@@ -454,42 +342,387 @@ const rarityData=[
 {name:'mítico',weight:1.5,mult:.72},
 {name:'exótico',weight:.5,mult:1}
 ];
-const effects=['damage','rate','speed','move','multishot','pierce','burn','laser','damage','rate'];
-const abilityDescriptions={
+
+const maps=[
+{id:'default',name:'Arena clásica',cost:0,desc:'El campo de batalla original.'},
+{id:'night',name:'Noche oscura',cost:250,desc:'Una arena nocturna.'},
+{id:'desert',name:'Desierto',cost:350,desc:'Un paisaje árido.'},
+{id:'neon',name:'Ciudad neón',cost:500,desc:'Una arena iluminada.'},
+{id:'christmas',name:'Navidad',cost:0,desc:'Mapa navideño especial.'}
+];
+
+function save(){
+ put('nickname',nickname);
+ put('avatar',avatarId);
+ put('color',playerColor);
+ put('coins',coins);
+ put('cosmetics',ownedCosmetics);
+ put('equipped',equipped);
+ put('weapons',ownedWeapons);
+ put('selectedWeapon',selectedWeapon);
+ put('maps',ownedMaps);
+ put('selectedMap',selectedMap);
+ put('items',openedItems);
+ put('bestSurvival',bestSurvival);
+ put('bestArmed',bestArmed);
+}
+
+function toast(message){
+ $('toast').textContent=message;
+ $('toast').style.display='block';
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>$('toast').style.display='none',1900);
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function refreshCoins(){
+ $('coinsMenu').textContent=coins;
+ $('coinsHud').textContent=coins;
+ document.querySelectorAll('.coinCount').forEach(e=>e.textContent=coins);
+}
+
+function isOwner(){
+ return playerId===OWNER_PLAYER_ID;
+}
+
+function ownerHTML(){
+ return isOwner()?'<span id="ownerTag"> (Owner)</span>':'';
+}
+
+function refreshProfile(){
+ $('profileAvatar').textContent=avatars[avatarId]||'🙂';
+ $('profileName').innerHTML=escapeHTML(nickname)+ownerHTML();
+ $('profileId').textContent='ID: '+playerId.slice(0,16)+'…';
+ $('myId').textContent=playerId;
+}
+
+function resize(){
+ dpr=Math.min(devicePixelRatio||1,2);
+ W=wrap.clientWidth;
+ H=wrap.clientHeight;
+ canvas.width=Math.round(W*dpr);
+ canvas.height=Math.round(H*dpr);
+ canvas.style.width=W+'px';
+ canvas.style.height=H+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ render();
+}
+
+addEventListener('resize',resize);
+
+function show(id){$(id).style.display='flex'}
+function hide(id){$(id).style.display='none'}
+
+function hideAll(){
+ [
+ 'cosmeticsShop','weaponsShop','chestPanel','mapsPanel',
+ 'boardPanel','encyclopedia','upgradePanel',
+ 'pauseMenu','gameOver','profilePanel'
+ ].forEach(hide);
+}
+
+function setMenu(){
+ state='menu';
+ $('hud').style.display='none';
+ joystick.style.display='none';
+ $('shoot').style.display='none';
+ $('reloadBtn').style.display='none';
+ $('pause').style.display='none';
+ $('ammoHud').style.display='none';
+ hideAll();
+ show('menu');
+ refreshCoins();
+ refreshProfile();
+ render();
+}
+
+function buildProfile(){
+ $('nickname').value=nickname;
+ $('avatarGrid').innerHTML='';
+ avatars.forEach((a,i)=>{
+  const b=document.createElement('button');
+  b.className='avatarPick'+(i===avatarId?' selected':'');
+  b.textContent=a;
+  b.onclick=()=>{avatarId=i;buildProfile()};
+  $('avatarGrid').appendChild(b);
+ });
+ $('colorGrid').innerHTML='';
+ colors.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='colorPick'+(c===playerColor?' selected':'');
+  b.style.background=c;
+  b.onclick=()=>{playerColor=c;buildProfile()};
+  $('colorGrid').appendChild(b);
+ });
+}
+
+$('profileBtn').onclick=()=>{
+ hide('menu');buildProfile();show('profilePanel');
+};
+
+$('profileBack').onclick=setMenu;
+
+$('copyId').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(playerId);
+  toast('ID copiado');
+ }catch(e){toast('No se pudo copiar el ID');}
+};
+
+$('saveProfile').onclick=async()=>{
+ const n=$('nickname').value.trim().slice(0,20);
+ if(!n)return toast('Escribe un nombre válido');
+ nickname=n;
+ save();
+ refreshProfile();
+ toast('Perfil guardado');
+ await updateOnlineNickname();
+};
+
+function buildShops(){
+ $('cosmeticList').innerHTML='';
+ cosmetics.forEach(item=>{
+  const owned=ownedCosmetics.includes(item.id);
+  const active=equipped===item.id;
+  const card=document.createElement('div');
+  card.className='item';
+  const title=document.createElement('strong');
+  title.textContent=item.name;
+  const desc=document.createElement('span');
+  desc.textContent=item.desc+' · 🪙 '+item.cost;
+  const btn=document.createElement('button');
+  btn.textContent=active?'EQUIPADO':owned?'EQUIPAR':'COMPRAR';
+  btn.disabled=active;
+  btn.onclick=()=>{
+   if(!owned){
+    if(coins<item.cost)return toast('No tienes suficientes monedas');
+    coins-=item.cost;
+    ownedCosmetics.push(item.id);
+   }
+   equipped=item.id;
+   save();buildShops();refreshCoins();render();
+  };
+  card.append(title,desc,btn);
+  $('cosmeticList').appendChild(card);
+ });
+
+ $('weaponList').innerHTML='';
+ weapons.forEach(item=>{
+  const owned=ownedWeapons.includes(item.id);
+  const active=selectedWeapon===item.id;
+  const card=document.createElement('div');
+  card.className='item';
+  card.innerHTML=`<strong>${item.name}</strong>${item.desc}<br>🪙 ${item.cost}`;
+  const btn=document.createElement('button');
+  btn.textContent=active?'SELECCIONADA':owned?'EQUIPAR':'COMPRAR';
+  btn.disabled=active;
+  btn.onclick=()=>{
+   if(!owned){
+    if(coins<item.cost)return toast('No tienes suficientes monedas');
+    coins-=item.cost;
+    ownedWeapons.push(item.id);
+   }
+   selectedWeapon=item.id;
+   weapon=item;
+   save();buildShops();refreshCoins();
+  };
+  card.appendChild(btn);
+  $('weaponList').appendChild(card);
+ });
+}
+
+$('cosmeticsBtn').onclick=()=>{
+ hide('menu');buildShops();refreshCoins();show('cosmeticsShop');
+};
+$('weaponsBtn').onclick=()=>{
+ hide('menu');buildShops();refreshCoins();show('weaponsShop');
+};
+$('cosmeticBack').onclick=setMenu;
+$('weaponBack').onclick=setMenu;
+
+function buildMaps(){
+ $('mapList').innerHTML='';
+ maps.forEach(m=>{
+  const seasonal=m.id==='christmas';
+  const now=new Date();
+  const available=!seasonal||
+   ((now.getMonth()===11&&now.getDate()>=1)||
+    (now.getMonth()===0&&now.getDate()<=30));
+  const owned=ownedMaps.includes(m.id);
+  const active=selectedMap===m.id;
+  const card=document.createElement('div');
+  card.className='item';
+  card.innerHTML=`<strong>${m.name}</strong>${m.desc}`;
+  const btn=document.createElement('button');
+  btn.textContent=active?'SELECCIONADO':
+   owned?'ELEGIR':seasonal?(available?'RECLAMAR':'NO DISPONIBLE'):'DESBLOQUEAR · '+m.cost+' 🪙';
+  btn.disabled=active||(!owned&&seasonal&&!available);
+  btn.onclick=()=>{
+   if(!owned){
+    if(seasonal){
+     if(!available)return;
+    }else{
+     if(coins<m.cost)return toast('Monedas insuficientes');
+     coins-=m.cost;
+    }
+    ownedMaps.push(m.id);
+   }
+   selectedMap=m.id;
+   save();buildMaps();refreshCoins();
+   toast('Mapa seleccionado: '+m.name);
+  };
+  card.appendChild(btn);
+  $('mapList').appendChild(card);
+ });
+}
+
+$('mapsBtn').onclick=()=>{
+ hide('menu');buildMaps();show('mapsPanel');
+};
+$('mapsBack').onclick=setMenu;
+
+</script>
+
+// CONTINUACIÓN DEL MISMO SCRIPT
+
+// COFRES Y RAREZAS
+
+function chooseRarity(){
+ let roll=Math.random()*100;
+ for(const r of rarityData){
+  if(roll<r.weight)return r;
+  roll-=r.weight;
+ }
+ return rarityData[0];
+}
+
+function openChest(){
+ const cost=50;
+ if(coins<cost)return toast('No tienes suficientes monedas');
+ coins-=cost;
+
+ const rarity=chooseRarity();
+ const candidates=[
+  ...cosmetics.map(x=>({...x,type:'cosmetic'})),
+  ...weapons.filter(x=>x.id!=='pistol').map(x=>({...x,type:'weapon'}))
+ ];
+
+ const pool=candidates.filter(item=>{
+  return item.type==='cosmetic'
+   ? !ownedCosmetics.includes(item.id)
+   : !ownedWeapons.includes(item.id);
+ });
+
+ if(!pool.length){
+  coins+=cost;
+  return toast('Ya tienes todos los objetos disponibles');
+ }
+
+ const item=pool[Math.floor(Math.random()*pool.length)];
+ const owned=item.type==='cosmetic'
+  ?ownedCosmetics.includes(item.id)
+  :ownedWeapons.includes(item.id);
+
+ if(owned){
+  coins+=Math.floor(item.cost*.5);
+ }else if(item.type==='cosmetic'){
+  ownedCosmetics.push(item.id);
+ }else{
+  ownedWeapons.push(item.id);
+ }
+
+ openedItems.push({
+  id:item.id,
+  name:item.name,
+  rarity:rarity.name,
+  date:Date.now()
+ });
+
+ save();
+ refreshCoins();
+
+ $('chestResult').innerHTML=
+ `<strong class="rarity-${rarity.name}">${item.name}</strong>
+ <p class="rarity-${rarity.name}">${rarity.name.toUpperCase()}</p>
+ <p>${owned?'Objeto repetido: compensación del 50%.':'¡Objeto desbloqueado!'}</p>`;
+
+ buildShops();
+}
+
+$('openChest').onclick=openChest;
+$('chestBtn').onclick=()=>{
+ hide('menu');refreshCoins();show('chestPanel');
+};
+$('chestBack').onclick=setMenu;
+
+// ENCICLOPEDIA: 50 HABILIDADES × 10 NIVELES
+
+const abilityNames=[
+'Fuerza','Impacto','Velocidad','Precisión','Cadencia',
+'Perforación','Combustión','Rayo','Energía','Impulso',
+'Pulso','Sobrecarga','Furia','Concentración','Potencia',
+'Aceleración','Eco','Chispa','Tormenta','Órbita',
+'Plasma','Resonancia','Núcleo','Vórtice','Destello',
+'Cometa','Estallido','Magnetismo','Refuerzo','Armonía',
+'Catalizador','Motor','Flujo','Carga','Reflejo',
+'Enfoque','Llama','Hielo','Nova','Singularidad',
+'Ráfaga','Tensión','Frecuencia','Reactor','Circuito',
+'Prisma','Vector','Eclipse','Aurora','Caos'
+];
+
+const effects=[
+'damage','rate','speed','move','multishot',
+'pierce','burn','laser','damage','rate'
+];
+
+const descriptions={
 damage:'Aumenta el daño de los proyectiles.',
 rate:'Aumenta la velocidad de disparo.',
 speed:'Aumenta la velocidad de los proyectiles.',
 move:'Aumenta la velocidad de movimiento.',
 multishot:'Añade proyectiles adicionales.',
-pierce:'Permite atravesar más enemigos.',
-burn:'Aplica daño de quemadura con el tiempo.',
-laser:'Desbloquea el rayo láser temporal.',
+pierce:'Permite atravesar enemigos.',
+burn:'Aplica daño de quemadura.',
+laser:'Desbloquea un efecto de rayo láser.'
 };
+
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const encyclopedia=[];
+
 function rarityFor(i){
- const roll=(i*37+19)%1000/10;
- let sum=0;
- for(const r of rarityData){sum+=r.weight;if(roll<sum)return r.name;}
+ let roll=(i*37+19)%1000/10;
+ for(const r of rarityData){
+  if(roll<r.weight)return r.name;
+  roll-=r.weight;
+ }
  return 'común';
 }
+
 for(let i=0;i<50;i++){
  for(let level=1;level<=10;level++){
   const effect=effects[i%effects.length];
   const id=i*10+level;
   encyclopedia.push({
-   id,name:abilityNames[i]+' '+roman[level-1],level,effect,
+   id,
+   name:abilityNames[i]+' '+roman[level-1],
+   level,
+   effect,
    rarity:rarityFor(id),
-   desc:abilityDescriptions[effect],
-   power:level
+   desc:descriptions[effect]
   });
  }
 }
-function chooseRarity(){
- let roll=Math.random()*100,sum=0;
- for(const r of rarityData){sum+=r.weight;if(roll<sum)return r;}
- return rarityData[0];
+
+function abilityPower(a){
+ const r=rarityData.find(x=>x.name===a.rarity)||rarityData[0];
+ return r.mult*(.65+a.level*.12);
 }
+
 function randomAbility(exclude=[]){
  const available=encyclopedia.filter(a=>!exclude.includes(a.id));
  const rarity=chooseRarity().name;
@@ -497,28 +730,12 @@ function randomAbility(exclude=[]){
  const list=pool.length?pool:available;
  return list[Math.floor(Math.random()*list.length)];
 }
-function abilityPower(a){
- const r=rarityData.find(x=>x.name===a.rarity)||rarityData[0];
- return r.mult*(.65+a.level*.12);
-}
-function offerUpgrades(){
- if(state!=='playing'||mode!=='armed')return;
- state='upgrade';shootHeld=false;joystick.style.display='none';$('shoot').style.display='none';
- const picks=[],used=[];
- while(picks.length<3){const a=randomAbility(used);used.push(a.id);picks.push(a);}
- $('upgradeChoices').innerHTML='';
- picks.forEach(a=>{
-  const card=document.createElement('div');card.className='item';
-  card.innerHTML=`<strong class="rarity-${a.rarity}">${a.name}</strong><b class="rarity-${a.rarity}">${a.rarity.toUpperCase()}</b><br>${a.desc}<br><small>Nivel ${a.level} · Potencia ${abilityPower(a).toFixed(2)}</small><button>ELEGIR</button>`;
-  card.querySelector('button').onclick=()=>{
-   applyAbility(a);upgrades.push(a);nextUpgradeAt+=5;
-   hide('upgradePanel');state='playing';joystick.style.display='block';$('shoot').style.display='block';
-   last=performance.now();requestAnimationFrame(loop);
-  };
-  $('upgradeChoices').appendChild(card);
- });
- show('upgradePanel');
-}
+
+let stats={
+ damage:1,rate:1,speed:1,move:1,
+ multishot:1,pierce:0,burn:0,laser:false
+};
+
 function applyAbility(a){
  const p=abilityPower(a);
  switch(a.effect){
@@ -533,139 +750,636 @@ function applyAbility(a){
  }
  toast('Mejora obtenida: '+a.name);
 }
-function showEncyclopedia(){
- hide('menu');encyPage=0;$('encySearch').value='';renderEncyclopedia();show('encyclopedia');
+
+function offerUpgrades(){
+ if(state!=='playing'||mode!=='armed')return;
+
+ state='upgrade';
+ shootHeld=false;
+ joystick.style.display='none';
+ $('shoot').style.display='none';
+
+ const picks=[],used=[];
+ while(picks.length<3){
+  const a=randomAbility(used);
+  used.push(a.id);
+  picks.push(a);
+ }
+
+ $('upgradeChoices').innerHTML='';
+
+ picks.forEach(a=>{
+  const card=document.createElement('div');
+  card.className='item';
+  card.innerHTML=
+   `<strong class="rarity-${a.rarity}">${a.name}</strong>
+   <b class="rarity-${a.rarity}">${a.rarity.toUpperCase()}</b>
+   <p>${a.desc}</p>
+   <small>Nivel ${a.level} · Potencia ${abilityPower(a).toFixed(2)}</small>`;
+
+  const btn=document.createElement('button');
+  btn.textContent='ELEGIR';
+  btn.onclick=()=>{
+   if(state!=='upgrade')return;
+   applyAbility(a);
+   upgrades.push(a);
+   nextUpgradeAt+=5;
+   hide('upgradePanel');
+   state='playing';
+   joystick.style.display='block';
+   $('shoot').style.display='block';
+   last=performance.now();
+   requestAnimationFrame(loop);
+  };
+  card.appendChild(btn);
+  $('upgradeChoices').appendChild(card);
+ });
+
+ show('upgradePanel');
 }
+
 function renderEncyclopedia(){
  const q=$('encySearch').value.toLowerCase();
- const list=encyclopedia.filter(a=>(a.name+' '+a.rarity+' '+a.desc).toLowerCase().includes(q));
+ const list=encyclopedia.filter(a=>
+  (a.name+' '+a.rarity+' '+a.desc).toLowerCase().includes(q)
+ );
  const pages=Math.max(1,Math.ceil(list.length/20));
  encyPage=Math.max(0,Math.min(encyPage,pages-1));
- $('encyPage').textContent=`Página ${encyPage+1}/${pages} · ${list.length} habilidades`;
+
+ $('encyPage').textContent=
+ `Página ${encyPage+1}/${pages} · ${list.length} habilidades`;
+
  $('encyList').innerHTML='';
  list.slice(encyPage*20,encyPage*20+20).forEach(a=>{
-  const d=document.createElement('div');d.className='item';
-  d.innerHTML=`<strong class="rarity-${a.rarity}">${a.name}</strong><b class="rarity-${a.rarity}">${a.rarity.toUpperCase()}</b><br>${a.desc}<br><small>Nivel ${a.level}</small>`;
+  const d=document.createElement('div');
+  d.className='item';
+  d.innerHTML=
+   `<strong class="rarity-${a.rarity}">${a.name}</strong>
+   <b class="rarity-${a.rarity}">${a.rarity.toUpperCase()}</b>
+   <p>${a.desc}</p><small>Nivel ${a.level}</small>`;
   $('encyList').appendChild(d);
  });
 }
-$('encySearch').addEventListener('input',()=>{encyPage=0;renderEncyclopedia()});
+
+function showEncyclopedia(){
+ hide('menu');
+ encyPage=0;
+ $('encySearch').value='';
+ renderEncyclopedia();
+ show('encyclopedia');
+}
+
+$('encySearch').oninput=()=>{
+ encyPage=0;renderEncyclopedia();
+};
 $('encyPrev').onclick=()=>{encyPage--;renderEncyclopedia()};
 $('encyNext').onclick=()=>{encyPage++;renderEncyclopedia()};
 $('encyclopediaBtn').onclick=showEncyclopedia;
 $('encyBack').onclick=setMenu;
-function update(dt){
- elapsed+=dt; if(mode==='survival')score+=dt*10;
- $('score').textContent=String(Math.floor(score));
- if(mode==='armed'&&shootHeld)fire();
- if(reloading&&performance.now()>=reloadEnd){reloading=false;ammo=weapon.mag;updateAmmo();}
- else if(mode==='armed')updateAmmo();
- const mag=Math.hypot(input.x,input.y);
- if(mag>.05){
-  const nx=input.x/Math.max(1,mag),ny=input.y/Math.max(1,mag);
-  player.x+=nx*player.speed*stats.move*Math.min(mag,1)*dt;
-  player.y+=ny*player.speed*stats.move*Math.min(mag,1)*dt;
-  player.angle=Math.atan2(ny,nx);
+
+// COMBATE Y MOTOR
+
+let survivalCoinsPaid=0,armedCoinsPaid=0;
+let upgrades=[],nextUpgradeAt=5;
+
+function enemyHealthMultiplier(){
+ if(kills<20)return 1;
+ if(kills<60)return 1.25;
+ if(kills<100)return 1.5;
+ if(kills<140)return 2;
+ if(kills<180)return 2.5;
+ if(kills<220)return 3;
+ return 3+Math.floor((kills-220)/40)*.5;
+}
+
+function spawnEnemy(){
+ const side=Math.floor(Math.random()*4);
+ let x,y;
+ if(side===0){x=Math.random()*W;y=-25}
+ else if(side===1){x=W+25;y=Math.random()*H}
+ else if(side===2){x=Math.random()*W;y=H+25}
+ else{x=-25;y=Math.random()*H}
+
+ const hp=mode==='armed'?3*enemyHealthMultiplier():1;
+ const speed=mode==='survival'
+  ?70+Math.random()*25+Math.min(elapsed,100)
+  :75+Math.random()*20+Math.min(elapsed*.7,90);
+
+ enemies.push({
+  x,y,r:13+Math.random()*5,
+  speed,hp,maxHp:hp,burn:0,burnTimer:0
+ });
+}
+
+function nearestEnemy(){
+ let target=null,bestDist=Infinity;
+ for(const e of enemies){
+  const d=Math.hypot(e.x-player.x,e.y-player.y);
+  if(d<bestDist){bestDist=d;target=e}
  }
+ return target;
+}
+
+function updateAmmo(){
+ $('ammo').textContent=ammo+'/'+weapon.mag;
+ $('ammoHud').style.display=mode==='armed'?'block':'none';
+ if(reloading){
+  const left=Math.max(0,reloadEnd-performance.now());
+  $('ammoHud').textContent='Munición: '+ammo+'/'+weapon.mag+
+   ' · RECARGANDO '+(left/1000).toFixed(1)+'s';
+ }
+}
+
+function reload(){
+ if(reloading||ammo===weapon.mag)return;
+ reloading=true;
+ reloadEnd=performance.now()+weapon.reload;
+ updateAmmo();
+}
+
+function fire(){
+ if(state!=='playing'||mode!=='armed'||reloading)return;
+ if(ammo<=0){reload();return}
+
+ const now=performance.now();
+ if(now-lastShot<weapon.rate/stats.rate)return;
+
+ lastShot=now;
+ ammo--;
+ updateAmmo();
+
+ const target=nearestEnemy();
+ const angle=target
+  ?Math.atan2(target.y-player.y,target.x-player.x)
+  :player.angle;
+
+ const count=Math.max(1,Math.min(5,Math.floor(stats.multishot)));
+
+ for(let i=0;i<count;i++){
+  const spread=(i-(count-1)/2)*.12+
+   (Math.random()-.5)*weapon.spread;
+  const a=angle+spread;
+
+  bullets.push({
+   x:player.x+Math.cos(a)*22,
+   y:player.y+Math.sin(a)*22,
+   vx:Math.cos(a)*weapon.speed*stats.speed,
+   vy:Math.sin(a)*weapon.speed*stats.speed,
+   life:1.5,
+   damage:weapon.damage*stats.damage,
+   pierce:stats.pierce,
+   burn:stats.burn
+  });
+ }
+
+ if(ammo===0)reload();
+}
+
+$('shoot').onpointerdown=e=>{
+ e.preventDefault();
+ shootHeld=true;
+ fire();
+};
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
+ $('shoot').addEventListener(ev,()=>shootHeld=false)
+);
+
+$('reloadBtn').onclick=reload;
+
+function awardCoins(){
+ if(mode==='survival'){
+  const earned=Math.floor(score/20);
+  if(earned>survivalCoinsPaid){
+   coins+=earned-survivalCoinsPaid;
+   survivalCoinsPaid=earned;
+   save();refreshCoins();
+  }
+ }else{
+  const earned=Math.floor(kills/5);
+  if(earned>armedCoinsPaid){
+   coins+=earned-armedCoinsPaid;
+   armedCoinsPaid=earned;
+   save();refreshCoins();
+  }
+ }
+}
+
+function onKill(){
+ kills++;
+ score++;
+ $('kills').textContent=kills;
+ if(mode==='armed'&&kills>=nextUpgradeAt){
+  offerUpgrades();
+ }
+}
+
+function setStick(x,y){
+ const r=joystick.getBoundingClientRect();
+ let dx=x-(r.left+r.width/2);
+ let dy=y-(r.top+r.height/2);
+ const len=Math.hypot(dx,dy),max=42;
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ stick.style.left=`calc(50% + ${dx}px)`;
+ stick.style.top=`calc(50% + ${dy}px)`;
+ input.x=dx/max;
+ input.y=dy/max;
+}
+
+function releaseStick(){
+ input.active=false;
+ input.pointer=null;
+ input.x=0;input.y=0;
+ stick.style.left='50%';
+ stick.style.top='50%';
+}
+
+joystick.onpointerdown=e=>{
+ e.preventDefault();
+ input.active=true;
+ input.pointer=e.pointerId;
+ joystick.setPointerCapture(e.pointerId);
+ setStick(e.clientX,e.clientY);
+};
+joystick.onpointermove=e=>{
+ if(input.active&&e.pointerId===input.pointer){
+  e.preventDefault();
+  setStick(e.clientX,e.clientY);
+ }
+};
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
+ joystick.addEventListener(ev,releaseStick)
+);
+
+addEventListener('keydown',e=>{
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
+ keys.add(e.key.toLowerCase());
+ if(e.key.toLowerCase()==='r')reload();
+ if(e.key===' '&&mode==='armed')fire();
+});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+
+
+// CONTINUACIÓN DEL MISMO SCRIPT
+
+function movePlayer(dt){
+ let dx=input.x,dy=input.y;
+
+ if(keys.has('a')||keys.has('arrowleft'))dx-=1;
+ if(keys.has('d')||keys.has('arrowright'))dx+=1;
+ if(keys.has('w')||keys.has('arrowup'))dy-=1;
+ if(keys.has('s')||keys.has('arrowdown'))dy+=1;
+
+ const len=Math.hypot(dx,dy)||1;
+ if(Math.hypot(dx,dy)>.05){
+  player.x+=dx/len*player.speed*stats.move*dt;
+  player.y+=dy/len*player.speed*stats.move*dt;
+  player.angle=Math.atan2(dy,dx);
+ }
+
  player.x=Math.max(player.r,Math.min(W-player.r,player.x));
  player.y=Math.max(player.r,Math.min(H-player.r,player.y));
+}
+
+function update(dt){
+ elapsed+=dt;
+
+ if(mode==='survival')score+=dt*10;
+
+ if(mode==='armed'&&shootHeld)fire();
+
+ if(reloading&&performance.now()>=reloadEnd){
+  reloading=false;
+  ammo=weapon.mag;
+ }
+ if(mode==='armed')updateAmmo();
+
+ movePlayer(dt);
+
  spawnTimer-=dt;
- const interval=Math.max(.32,mode==='survival'?1.05-elapsed*.006:.85-elapsed*.005);
- if(spawnTimer<=0){spawnEnemy();spawnTimer=interval;}
+ const interval=Math.max(.32,
+  mode==='survival'?1.05-elapsed*.006:.85-elapsed*.005
+ );
+ if(spawnTimer<=0){
+  spawnEnemy();
+  spawnTimer=interval;
+ }
+
  for(let i=enemies.length-1;i>=0;i--){
-  const e=enemies[i],dx=player.x-e.x,dy=player.y-e.y,len=Math.hypot(dx,dy)||1;
-  e.x+=dx/len*e.speed*dt;e.y+=dy/len*e.speed*dt;
+  const e=enemies[i];
+  const dx=player.x-e.x,dy=player.y-e.y;
+  const len=Math.hypot(dx,dy)||1;
+
+  e.x+=dx/len*e.speed*dt;
+  e.y+=dy/len*e.speed*dt;
+
   if(e.burn>0){
    e.burnTimer-=dt;
-   if(e.burnTimer<=0){e.hp-=e.burn;e.burnTimer=.5;}
+   if(e.burnTimer<=0){
+    e.hp-=e.burn;
+    e.burnTimer=.5;
+   }
   }
-  if(e.hp<=0){enemies.splice(i,1);kills++;score++;onKill();continue;}
-  if(len<player.r+e.r-2){finish();return;}
+
+  if(e.hp<=0){
+   enemies.splice(i,1);
+   onKill();
+   continue;
+  }
+
+  if(len<player.r+e.r-2){
+   finish();
+   return;
+  }
  }
+
  if(mode==='armed'){
   for(let i=bullets.length-1;i>=0;i--){
-   const b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+   const b=bullets[i];
+   b.x+=b.vx*dt;
+   b.y+=b.vy*dt;
+   b.life-=dt;
+
    let remove=false;
+
    for(let j=enemies.length-1;j>=0;j--){
     const e=enemies[j];
     if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+5){
      e.hp-=b.damage;
-     if(b.burn>0){e.burn=b.burn;e.burnTimer=.5;}
-     if(e.hp<=0){enemies.splice(j,1);kills++;score++;onKill();}
-     if(b.pierce>0)b.pierce--;else{remove=true;break;}
+
+     if(b.burn>0){
+      e.burn=b.burn;
+      e.burnTimer=.5;
+     }
+
+     if(e.hp<=0){
+      enemies.splice(j,1);
+      onKill();
+     }
+
+     if(b.pierce>0)b.pierce--;
+     else{remove=true;break}
     }
    }
-   if(remove||b.life<=0||b.x<-30||b.x>W+30||b.y<-30||b.y>H+30)bullets.splice(i,1);
+
+   if(remove||b.life<=0||b.x<-30||b.x>W+30||b.y<-30||b.y>H+30){
+    bullets.splice(i,1);
+   }
   }
  }
+
  awardCoins();
- $('kills').textContent=String(kills);
- $('score').textContent=String(Math.floor(score));
+ $('score').textContent=Math.floor(score);
+ $('kills').textContent=kills;
 }
-function onKill(){
- $('kills').textContent=String(kills);
- if(mode==='armed'&&kills>=nextUpgradeAt)offerUpgrades();
-}
+
+// DIBUJO DEL PERSONAJE
+
 function drawFace(x,y,r,angle,color,isPlayer=false){
- ctx.save();ctx.translate(x,y);ctx.rotate(angle);
- ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#07101666';ctx.lineWidth=2;ctx.stroke();
- const id=equipped;
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(angle);
+
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.arc(0,0,r,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.strokeStyle='#07101666';
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ const id=isPlayer?equipped:'';
+
  if(isPlayer&&(id==='wings'||id==='wings_neon')){
   ctx.fillStyle=id==='wings_neon'?'#6df4ff':'#e5f4ff';
-  ctx.beginPath();ctx.ellipse(-r*1.05,0,r*.65,r*.35,-.5,0,Math.PI*2);ctx.ellipse(r*1.05,0,r*.65,r*.35,.5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(-r*1.05,0,r*.65,r*.35,-.5,0,Math.PI*2);
+  ctx.ellipse(r*1.05,0,r*.65,r*.35,.5,0,Math.PI*2);
+  ctx.fill();
  }
- if(isPlayer&&id==='hat_cap'){
-  ctx.fillStyle='#263e9b';ctx.fillRect(-r*.65,-r*1.15,r*1.3,r*.35);ctx.fillRect(r*.1,-r*.85,r*.8,r*.16);
- }else if(isPlayer&&id==='hat_crown'){
-  ctx.fillStyle='#ffd447';ctx.beginPath();ctx.moveTo(-r*.65,-r*.8);ctx.lineTo(-r*.55,-r*1.55);ctx.lineTo(-r*.12,-r*1.05);ctx.lineTo(r*.15,-r*1.6);ctx.lineTo(r*.48,-r*1.02);ctx.lineTo(r*.65,-r*.8);ctx.fill();
- }else if(isPlayer&&id==='hat_wizard'){
-  ctx.fillStyle='#754ac4';ctx.beginPath();ctx.moveTo(-r*.75,-r*.65);ctx.lineTo(0,-r*1.9);ctx.lineTo(r*.75,-r*.65);ctx.fill();
+
+ if(id==='hat_cap'){
+  ctx.fillStyle='#263e9b';
+  ctx.fillRect(-r*.65,-r*1.15,r*1.3,r*.35);
+  ctx.fillRect(r*.1,-r*.85,r*.8,r*.16);
  }
+ if(id==='hat_crown'){
+  ctx.fillStyle='#ffd447';
+  ctx.beginPath();
+  ctx.moveTo(-r*.65,-r*.8);
+  ctx.lineTo(-r*.55,-r*1.55);
+  ctx.lineTo(-r*.12,-r*1.05);
+  ctx.lineTo(r*.15,-r*1.6);
+  ctx.lineTo(r*.48,-r*1.02);
+  ctx.lineTo(r*.65,-r*.8);
+  ctx.fill();
+ }
+ if(id==='hat_wizard'){
+  ctx.fillStyle='#754ac4';
+  ctx.beginPath();
+  ctx.moveTo(-r*.75,-r*.65);
+  ctx.lineTo(0,-r*1.9);
+  ctx.lineTo(r*.75,-r*.65);
+  ctx.fill();
+ }
+
  if(isPlayer){
-  ctx.fillStyle=playerColor;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
-  ctx.font=`${r*1.55}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=playerColor;
+  ctx.beginPath();
+  ctx.arc(0,0,r,0,Math.PI*2);
+  ctx.fill();
+  ctx.font=`${r*1.55}px sans-serif`;
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
   ctx.fillText(avatars[avatarId]||'🙂',0,1);
  }else{
-  ctx.fillStyle='#301b20';ctx.beginPath();ctx.arc(-r*.3,-r*.15,2.3,0,7);ctx.arc(r*.3,-r*.15,2.3,0,7);ctx.fill();
-  ctx.strokeStyle='#301b20';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,r*.08,r*.22,.15,Math.PI-.15);ctx.stroke();
+  ctx.fillStyle='#301b20';
+  ctx.beginPath();
+  ctx.arc(-r*.3,-r*.15,2.3,0,7);
+  ctx.arc(r*.3,-r*.15,2.3,0,7);
+  ctx.fill();
  }
- if(isPlayer&&id==='glasses'||isPlayer&&id==='glasses_star'){
-  ctx.strokeStyle=id==='glasses_star'?'#ffd447':'#111';ctx.lineWidth=3;
-  ctx.strokeRect(-r*.58,-r*.39,r*.48,r*.38);ctx.strokeRect(r*.10,-r*.39,r*.48,r*.38);
+ if(isPlayer&&(id==='glasses'||id==='glasses_star')){
+  ctx.strokeStyle=id==='glasses_star'?'#ffd447':'#111';
+  ctx.lineWidth=3;
+  ctx.strokeRect(-r*.58,-r*.39,r*.48,r*.38);
+  ctx.strokeRect(r*.10,-r*.39,r*.48,r*.38);
  }
+
  ctx.restore();
 }
+
+// MAPAS VISUALES
+
 function drawBackground(){
- ctx.clearRect(0,0,W,H);ctx.fillStyle='#101b22';ctx.fillRect(0,0,W,H);
- ctx.strokeStyle='#ffffff08';ctx.lineWidth=1;
- for(let x=0;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
- for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ const mapColors={
+  default:'#101b22',
+  night:'#090f24',
+  desert:'#55402a',
+  neon:'#17102c',
+  christmas:'#173c32'
+ };
+ ctx.fillStyle=mapColors[currentMap]||'#101b22';
+ ctx.fillRect(0,0,W,H);
+
+ ctx.strokeStyle='#ffffff0b';
+ ctx.lineWidth=1;
+
+ for(let x=0;x<W;x+=42){
+  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+ }
+ for(let y=0;y<H;y+=42){
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+ }
+
+ if(currentMap==='christmas'){
+  ctx.fillStyle='#ffffff';
+  for(let i=0;i<45;i++){
+   const x=(i*83+elapsed*9)%W;
+   const y=(i*47+elapsed*18)%H;
+   ctx.fillRect(x,y,2,2);
+  }
+ }
 }
+
 function render(){
+ if(!W||!H)return;
  drawBackground();
+
  for(const e of enemies){
   const a=Math.atan2(player.y-e.y,player.x-e.x);
   drawFace(e.x,e.y,e.r,a,e.burn>0?'#ff9c42':'#f05a5a');
+
   if(mode==='armed'){
-   const bw=e.r*2.4,bh=5,x=e.x-bw/2,y=e.y-e.r-11;
-   ctx.fillStyle='#401d24';ctx.fillRect(x,y,bw,bh);
-   ctx.fillStyle='#54e36c';ctx.fillRect(x,y,bw*Math.max(0,e.hp/e.maxHp),bh);
-   ctx.strokeStyle='#071016';ctx.lineWidth=1;ctx.strokeRect(x,y,bw,bh);
+   const bw=e.r*2.4,bh=5;
+   const x=e.x-bw/2,y=e.y-e.r-11;
+   ctx.fillStyle='#401d24';
+   ctx.fillRect(x,y,bw,bh);
+   ctx.fillStyle='#54e36c';
+   ctx.fillRect(x,y,bw*Math.max(0,e.hp/e.maxHp),bh);
+   ctx.strokeStyle='#071016';
+   ctx.strokeRect(x,y,bw,bh);
   }
  }
+
  for(const b of bullets){
   ctx.fillStyle=b.burn>0?'#ff994f':'#ffe27a';
-  ctx.beginPath();ctx.arc(b.x,b.y,4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.arc(b.x,b.y,4,0,Math.PI*2);
+  ctx.fill();
  }
- drawFace(player.x,player.y,player.r,mode==='armed'?player.angle:0,playerColor,true);
+
+ drawFace(player.x,player.y,player.r,player.angle,playerColor,true);
 }
+
+function reset(){
+ score=0;kills=0;elapsed=0;spawnTimer=0;
+ enemies=[];bullets=[];particles=[];
+ survivalCoinsPaid=0;armedCoinsPaid=0;
+ player.x=W/2;player.y=H/2;
+ weapon=weapons.find(w=>w.id===selectedWeapon)||weapons[0];
+ ammo=weapon.mag;
+ reloading=false;reloadEnd=0;lastShot=0;
+ shootHeld=false;
+ stats={damage:1,rate:1,speed:1,move:1,multishot:1,pierce:0,burn:0,laser:false};
+ upgrades=[];
+ nextUpgradeAt=5;
+ $('score').textContent='0';
+ $('kills').textContent='0';
+}
+
+function start(chosenMode){
+ mode=chosenMode;
+ currentMap=selectedMap;
+ reset();
+ state='playing';
+
+ hide('menu');
+ hide('gameOver');
+ hide('pauseMenu');
+
+ $('hud').style.display='flex';
+ $('killsHud').style.display='block';
+ joystick.style.display='block';
+ $('pause').style.display='block';
+ $('shoot').style.display=mode==='armed'?'block':'none';
+ $('reloadBtn').style.display=mode==='armed'?'block':'none';
+ $('ammoHud').style.display=mode==='armed'?'block':'none';
+
+ $('best').textContent=mode==='survival'?bestSurvival:bestArmed;
+
+ last=performance.now();
+ requestAnimationFrame(loop);
+}
+
+$('survivalMode').onclick=()=>start('survival');
+$('armedMode').onclick=()=>start('armed');
+$('retry').onclick=()=>start(mode);
+$('home').onclick=setMenu;
+$('quit').onclick=setMenu;
+
+$('pause').onclick=()=>{
+ if(state!=='playing')return;
+ state='paused';
+ joystick.style.display='none';
+ $('shoot').style.display='none';
+ $('reloadBtn').style.display='none';
+ show('pauseMenu');
+};
+
+$('resume').onclick=()=>{
+ if(state!=='paused')return;
+ state='playing';
+ hide('pauseMenu');
+ joystick.style.display='block';
+ $('shoot').style.display=mode==='armed'?'block':'none';
+ $('reloadBtn').style.display=mode==='armed'?'block':'none';
+ last=performance.now();
+ requestAnimationFrame(loop);
+};
+
+function finish(){
+ if(state!=='playing')return;
+ state='over';
+
+ joystick.style.display='none';
+ $('shoot').style.display='none';
+ $('reloadBtn').style.display='none';
+ $('pause').style.display='none';
+ $('ammoHud').style.display='none';
+
+ if(mode==='survival'&&score>bestSurvival){
+  bestSurvival=Math.floor(score);
+  put('bestSurvival',bestSurvival);
+ }
+ if(mode==='armed'&&score>bestArmed){
+  bestArmed=Math.floor(score);
+  put('bestArmed',bestArmed);
+ }
+
+ $('best').textContent=mode==='survival'?bestSurvival:bestArmed;
+
+ $('resultText').innerHTML=
+ `Modo: ${mode==='survival'?'Supervivencia':'Armado'}
+ <br>Puntos: <b>${Math.floor(score)}</b>
+ <br>Eliminados: <b>${kills}</b>
+ <br>Monedas: 🪙 <b>${coins}</b>`;
+
+ show('gameOver');
+ sendScore();
+}
+
 function loop(now){
  if(state!=='playing')return;
- const dt=Math.min((now-last)/1000,.04);last=now;
- update(dt);render();
+ const dt=Math.min((now-last)/1000,.04);
+ last=now;
+ update(dt);
+ render();
  if(state==='playing')requestAnimationFrame(loop);
 }
+
+// SUPABASE
+
 async function supabaseRequest(path,options={}){
  const response=await fetch(SUPABASE_URL+'/rest/v1/'+path,{
   ...options,
@@ -679,47 +1393,120 @@ async function supabaseRequest(path,options={}){
  if(!response.ok)throw new Error('Supabase '+response.status);
  return response.status===204?null:response.json();
 }
+
 async function sendScore(){
  try{
   await supabaseRequest('game_scores',{
    method:'POST',
    headers:{Prefer:'return=minimal'},
    body:JSON.stringify({
-    player_id:playerId,nickname:nickname,mode:mode,
-    score:Math.floor(score),avatar_id:avatarId+1,player_color:playerColor
+    player_id:playerId,
+    nickname:nickname,
+    mode:mode,
+    score:Math.floor(score),
+    avatar_id:avatarId+1,
+    player_color:playerColor
    })
   });
- }catch(e){console.warn('No se pudo guardar el récord online:',e);}
+ }catch(e){
+  console.warn('No se pudo guardar el récord online:',e);
+ }
 }
-async function loadBoard(which){
- boardMode=which;$('boardStatus').textContent='Cargando...';
- $('boardList').innerHTML='';
+
+async function updateOnlineNickname(){
  try{
-  const rows=await supabaseRequest('game_scores?select=player_id,nickname,mode,score,avatar_id,player_color&mode=eq.'+which+'&order=score.desc&limit=100');
+  await supabaseRequest(
+   'game_scores?player_id=eq.'+encodeURIComponent(playerId),
+   {
+    method:'PATCH',
+    headers:{Prefer:'return=minimal'},
+    body:JSON.stringify({nickname:nickname})
+   }
+  );
+ }catch(e){
+  console.warn('No se pudo actualizar el apodo online:',e);
+ }
+}
+
+async function loadBoard(which){
+ boardMode=which;
+ $('boardStatus').textContent='Cargando puntuaciones...';
+ $('boardList').innerHTML='';
+
+ try{
+  const rows=await supabaseRequest(
+   'game_scores?select=player_id,nickname,mode,score,avatar_id,player_color&mode=eq.'+
+   which+'&order=score.desc&limit=200'
+  );
+
   const bestByPlayer=new Map();
+
   for(const r of rows){
    const old=bestByPlayer.get(r.player_id);
    if(!old||r.score>old.score)bestByPlayer.set(r.player_id,r);
   }
-  const sorted=[...bestByPlayer.values()].sort((a,b)=>b.score-a.score).slice(0,50);
-  $('boardStatus').textContent=sorted.length?'Mejores puntuaciones':'Todavía no hay puntuaciones.';
+
+  const sorted=[...bestByPlayer.values()]
+   .sort((a,b)=>b.score-a.score)
+   .slice(0,50);
+
+  $('boardStatus').textContent=
+   sorted.length?'Mejores puntuaciones':'Todavía no hay puntuaciones.';
+
   sorted.forEach((r,i)=>{
-   const d=document.createElement('div');d.className='item';
+   const d=document.createElement('div');
+   d.className='item';
+   d.style.display='flex';
+   d.style.alignItems='center';
+   d.style.gap='8px';
+   d.style.marginBottom='6px';
+
    const avatar=avatars[Math.max(0,Math.min(29,(Number(r.avatar_id)||1)-1))];
-   d.style.display='flex';d.style.alignItems='center';d.style.gap='8px';d.style.marginBottom='6px';
    const name=escapeHTML(r.nickname||'Jugador');
-   d.innerHTML=`<b>${i+1}.</b><span style="font-size:23px">${avatar}</span><span style="flex:1;text-align:left">${name}</span><b>${Math.floor(r.score)}</b>`;
+   const owner=r.player_id===OWNER_PLAYER_ID;
+
+   d.innerHTML=
+    `<b>${i+1}.</b>
+    <span style="font-size:23px">${avatar}</span>
+    <span style="flex:1;text-align:left">
+    ${name}${owner?'<span id="ownerTag"> (Owner)</span>':''}
+    </span>
+    <b>${Math.floor(r.score)}</b>`;
+
    $('boardList').appendChild(d);
   });
+
  }catch(e){
-  $('boardStatus').textContent='No se pudo conectar al marcador. Revisa Supabase y la conexión.';
+  $('boardStatus').textContent=
+   'No se pudo conectar al SCOREBOARD. Revisa la configuración de Supabase.';
  }
 }
-$('boardBtn').onclick=()=>{hide('menu');show('boardPanel');loadBoard('survival')};
+
+$('boardBtn').onclick=()=>{
+ hide('menu');
+ show('boardPanel');
+ loadBoard('survival');
+};
 $('boardSurvival').onclick=()=>loadBoard('survival');
 $('boardArmed').onclick=()=>loadBoard('armed');
 $('boardBack').onclick=setMenu;
-refreshCoins();refreshProfile();resize();setMenu();
+
+// GOOGLE AUTH
+
+function loginGoogle(){
+ const redirect=encodeURIComponent(location.href);
+ location.href=SUPABASE_URL+
+ '/auth/v1/authorize?provider=google&redirect_to='+redirect+
+ '&apikey='+encodeURIComponent(SUPABASE_KEY);
+}
+
+// Inicialización
+
+refreshCoins();
+refreshProfile();
+resize();
+setMenu();
+
 })();
 </script>
 </body>
