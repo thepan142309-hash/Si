@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>Último en pie</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#f4f7f8;font-family:system-ui,sans-serif;touch-action:none}
+#gameWrap{position:relative;width:100%;height:100%;overflow:hidden;background:#101820}
+canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none;font-weight:800}
+.stat{background:#071016aa;border:1px solid #ffffff20;border-radius:12px;padding:8px 12px;font-size:14px}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#071016b8}
+.panel{width:min(100%,380px);text-align:center;background:linear-gradient(160deg,#243640,#142129);border:1px solid #ffffff24;border-radius:22px;padding:28px 22px;box-shadow:0 18px 60px #0008}
+h1{margin:0 0 8px;font-size:clamp(30px,8vw,42px);letter-spacing:-1.5px}
+.subtitle{color:#b7c6cc;margin:0 0 22px;line-height:1.45;font-size:14px}
+button{border:0;border-radius:14px;padding:14px 22px;width:100%;background:#8ee35e;color:#102016;font-size:17px;font-weight:900;cursor:pointer}
+button:active{transform:scale(.98)}
+.secondary{margin-top:10px;background:#ffffff16;color:#f4f7f8;border:1px solid #ffffff24}
+.small{font-size:12px;color:#9fb0b8;margin-top:16px}
+#joystick{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);width:132px;height:132px;border-radius:50%;background:#d9f4ff18;border:2px solid #d9f4ff55;box-shadow:0 6px 25px #0005,inset 0 0 20px #ffffff0b;display:none;touch-action:none}
+#stick{position:absolute;width:54px;height:54px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#b5ff88,#65c94d);border:2px solid #efffe6;box-shadow:0 4px 12px #0007;pointer-events:none}
+#pause{position:absolute;top:max(62px,calc(env(safe-area-inset-top) + 54px));right:18px;width:42px;height:42px;border-radius:12px;padding:0;display:none;background:#071016aa;border:1px solid #ffffff30;color:white;font-size:18px}
+</style>
+</head>
+<body>
+<div id="gameWrap">
+<canvas id="game"></canvas>
+
+<div class="hud" id="hud" style="display:none">
+<div class="stat">Puntos: <span id="score">0</span></div>
+<div class="stat">Récord: <span id="best">0</span></div>
+</div>
+
+<button id="pause">Ⅱ</button>
+<div id="joystick"><div id="stick"></div></div>
+
+<div class="overlay" id="menu">
+<div class="panel">
+<h1>ÚLTIMO EN PIE</h1>
+<p class="subtitle">Sobrevive todo lo que puedas.<br>Muévete con el joystick y evita a los enemigos.</p>
+<button id="play">JUGAR</button>
+<p class="small">Consejo: no dejes que te rodeen.</p>
+</div>
+</div>
+
+<div class="overlay" id="gameOver" style="display:none">
+<div class="panel">
+<h1>¡FIN DEL JUEGO!</h1>
+<p class="subtitle">Puntuación: <strong id="finalScore">0</strong><br>Récord: <strong id="finalBest">0</strong></p>
+<button id="retry">VOLVER A JUGAR</button>
+<button class="secondary" id="home">MENÚ PRINCIPAL</button>
+</div>
+</div>
+
+<div class="overlay" id="pauseMenu" style="display:none">
+<div class="panel">
+<h1>PAUSA</h1>
+<p class="subtitle">Tómate un respiro.</p>
+<button id="resume">CONTINUAR</button>
+<button class="secondary" id="quit">MENÚ PRINCIPAL</button>
+</div>
+</div>
+</div>
+
+<script>
+(()=>{
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+const wrap=document.getElementById('gameWrap');
+const joystick=document.getElementById('joystick');
+const stick=document.getElementById('stick');
+const hud=document.getElementById('hud');
+const pauseBtn=document.getElementById('pause');
+
+let W=0,H=0,dpr=1,state='menu',last=0,elapsed=0,spawnTimer=0,score=0;
+let enemies=[];
+let best=Number(localStorage.getItem('ultimoEnPieBest')||0);
+
+const player={x:0,y:0,r:17,speed:235};
+const input={x:0,y:0,active:false,pointer:null};
+
+document.getElementById('best').textContent=String(best);
+
+function resize(){
+dpr=Math.min(window.devicePixelRatio||1,2);
+W=wrap.clientWidth;H=wrap.clientHeight;
+canvas.width=Math.round(W*dpr);
+canvas.height=Math.round(H*dpr);
+canvas.style.width=W+'px';
+canvas.style.height=H+'px';
+ctx.setTransform(dpr,0,0,dpr,0,0);
+if(state==='menu'||state==='over'){
+player.x=W/2;player.y=H/2;
+}
+render();
+}
+window.addEventListener('resize',resize);
+
+function show(id){document.getElementById(id).style.display='flex'}
+function hide(id){document.getElementById(id).style.display='none'}
+
+function reset(){
+score=0;elapsed=0;spawnTimer=0;enemies=[];
+player.x=W/2;player.y=H/2;
+document.getElementById('score').textContent='0';
+document.getElementById('best').textContent=String(best);
+}
+
+function start(){
+reset();state='playing';
+hide('menu');hide('gameOver');hide('pauseMenu');
+hud.style.display='flex';
+joystick.style.display='block';
+pauseBtn.style.display='block';
+last=performance.now();
+requestAnimationFrame(loop);
+}
+
+function toMenu(){
+state='menu';
+hud.style.display='none';
+joystick.style.display='none';
+pauseBtn.style.display='none';
+hide('gameOver');hide('pauseMenu');
+show('menu');reset();
+render();
+}
+
+function endGame(){
+if(state!=='playing')return;
+state='over';
+joystick.style.display='none';
+pauseBtn.style.display='none';
+document.getElementById('finalScore').textContent=String(Math.floor(score));
+if(score>best){
+best=Math.floor(score);
+localStorage.setItem('ultimoEnPieBest',String(best));
+}
+document.getElementById('finalBest').textContent=String(best);
+show('gameOver');
+}
+
+function pause(){
+if(state!=='playing')return;
+state='paused';
+joystick.style.display='none';
+show('pauseMenu');
+}
+
+function resume(){
+if(state!=='paused')return;
+state='playing';
+hide('pauseMenu');
+joystick.style.display='block';
+last=performance.now();
+requestAnimationFrame(loop);
+}
+
+document.getElementById('play').onclick=start;
+document.getElementById('retry').onclick=start;
+document.getElementById('home').onclick=toMenu;
+document.getElementById('quit').onclick=toMenu;
+document.getElementById('resume').onclick=resume;
+pauseBtn.onclick=pause;
+
+function setStick(x,y){
+const rect=joystick.getBoundingClientRect();
+const cx=rect.left+rect.width/2;
+const cy=rect.top+rect.height/2;
+let dx=x-cx,dy=y-cy;
+const max=42,len=Math.hypot(dx,dy);
+if(len>max){dx=dx/len*max;dy=dy/len*max}
+stick.style.left=`calc(50% + ${dx}px)`;
+stick.style.top=`calc(50% + ${dy}px)`;
+input.x=dx/max;
+input.y=dy/max;
+}
+
+function releaseStick(){
+input.active=false;
+input.pointer=null;
+input.x=0;input.y=0;
+stick.style.left='50%';
+stick.style.top='50%';
+}
+
+joystick.addEventListener('pointerdown',e=>{
+e.preventDefault();
+input.active=true;
+input.pointer=e.pointerId;
+joystick.setPointerCapture(e.pointerId);
+setStick(e.clientX,e.clientY);
+});
+
+joystick.addEventListener('pointermove',e=>{
+if(input.active&&e.pointerId===input.pointer){
+e.preventDefault();
+setStick(e.clientX,e.clientY);
+}
+});
+
+joystick.addEventListener('pointerup',releaseStick);
+joystick.addEventListener('pointercancel',releaseStick);
+joystick.addEventListener('lostpointercapture',releaseStick);
+
+function spawnEnemy(){
+const side=Math.floor(Math.random()*4);
+let x,y;
+if(side===0){x=Math.random()*W;y=-25}
+else if(side===1){x=W+25;y=Math.random()*H}
+else if(side===2){x=Math.random()*W;y=H+25}
+else{x=-25;y=Math.random()*H}
+const r=13+Math.random()*5;
+enemies.push({
+x,y,r,
+speed:62+Math.random()*24+Math.min(elapsed*1.35,115)
+});
+}
+
+function drawFace(x,y,r,angle,color,isPlayer=false){
+ctx.save();
+ctx.translate(x,y);
+ctx.rotate(angle);
+
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.arc(0,0,r,0,Math.PI*2);
+ctx.fill();
+
+ctx.strokeStyle='#07101655';
+ctx.lineWidth=2;
+ctx.stroke();
+
+const eyeY=-r*.19;
+const eyeX=r*.34;
+const eyeR=Math.max(2,r*.13);
+
+ctx.fillStyle='#102018';
+ctx.beginPath();
+ctx.arc(-eyeX,eyeY,eyeR,0,Math.PI*2);
+ctx.arc(eyeX,eyeY,eyeR,0,Math.PI*2);
+ctx.fill();
+
+ctx.strokeStyle='#102018';
+ctx.lineWidth=Math.max(1.5,r*.11);
+ctx.lineCap='round';
+ctx.beginPath();
+
+if(isPlayer){
+ctx.arc(0,r*.10,r*.22,.15,Math.PI-.15);
+}else{
+ctx.arc(0,r*.28,r*.18,Math.PI+.25,Math.PI*2-.25);
+}
+ctx.stroke();
+ctx.restore();
+}
+
+function drawBackground(){
+ctx.clearRect(0,0,W,H);
+ctx.fillStyle='#101b22';
+ctx.fillRect(0,0,W,H);
+
+ctx.strokeStyle='#ffffff08';
+ctx.lineWidth=1;
+
+for(let x=0;x<W;x+=42){
+ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+}
+for(let y=0;y<H;y+=42){
+ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+}
+}
+
+function update(dt){
+elapsed+=dt;
+score+=dt*10;
+
+document.getElementById('score').textContent=String(Math.floor(score));
+
+if(Math.floor(score)>best){
+best=Math.floor(score);
+document.getElementById('best').textContent=String(best);
+}
+
+const mag=Math.hypot(input.x,input.y);
+
+if(mag>.05){
+const nx=input.x/Math.max(1,mag);
+const ny=input.y/Math.max(1,mag);
+player.x+=nx*player.speed*Math.min(mag,1)*dt;
+player.y+=ny*player.speed*Math.min(mag,1)*dt;
+}
+
+player.x=Math.max(player.r,Math.min(W-player.r,player.x));
+player.y=Math.max(player.r,Math.min(H-player.r,player.y));
+
+spawnTimer-=dt;
+const interval=Math.max(.34,1.12-elapsed*.008);
+
+if(spawnTimer<=0){
+spawnEnemy();
+spawnTimer=interval;
+}
+
+for(const e of enemies){
+const dx=player.x-e.x;
+const dy=player.y-e.y;
+const len=Math.hypot(dx,dy)||1;
+
+e.x+=dx/len*e.speed*dt;
+e.y+=dy/len*e.speed*dt;
+
+if(len<player.r+e.r-2){
+endGame();
+return;
+}
+}
+}
+
+function render(){
+drawBackground();
+
+for(const e of enemies){
+const a=Math.atan2(player.y-e.y,player.x-e.x);
+drawFace(e.x,e.y,e.r,a,'#f05a5a',false);
+}
+
+drawFace(player.x,player.y,player.r,0,'#8ee35e',true);
+}
+
+function loop(now){
+if(state!=='playing')return;
+
+const dt=Math.min((now-last)/1000,.04);
+last=now;
+
+update(dt);
+render();
+
+if(state==='playing')requestAnimationFrame(loop);
+}
+
+resize();
+player.x=W/2;
+player.y=H/2;
+render();
+})();
+</script>
+</body>
+</html>
